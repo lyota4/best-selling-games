@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界で売れたゲーム 比較一覧（カテゴリー別TOP5）</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f9;
+      --border: #e2e6f0;
+      --text: #161925;
+      --text-muted: #5b6378;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 6px 20px rgba(16, 24, 40, 0.06);
+      --radius: 14px;
+      --good: #059669;
+      --good-bg: #ecfdf5;
+      --mid: #d97706;
+      --mid-bg: #fffbeb;
+      --low: #e11d48;
+      --low-bg: #fff1f2;
+      --na: #64748b;
+      --na-bg: #f1f5f9;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    header.hero {
+      background:
+        radial-gradient(circle at 12% 22%, rgba(255, 196, 61, 0.34) 0%, transparent 40%),
+        radial-gradient(circle at 86% 24%, rgba(236, 72, 153, 0.44) 0%, transparent 42%),
+        radial-gradient(circle at 72% 88%, rgba(34, 211, 238, 0.38) 0%, transparent 44%),
+        linear-gradient(125deg, #1b1145 0%, #312e81 42%, #6d28d9 74%, #be185d 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 36px 34px 32px;
+      box-shadow: 0 12px 32px rgba(49, 46, 129, 0.24);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    header.hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.72) 100%);
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.72) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.24);
+      backdrop-filter: blur(4px);
+      margin-bottom: 12px;
+    }
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(25px, 3.3vw, 36px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 14px rgba(15, 10, 45, 0.38);
+    }
+    header.hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.92);
+      font-size: 14px;
+      line-height: 1.65;
+      text-shadow: 0 1px 8px rgba(15, 10, 45, 0.35);
+    }
+
+    /* KPI row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Controls panel */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      border-color: #b7c4dd;
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+    .tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .tab-btn.active .tab-dot { background: #fff !important; }
+
+    /* Hardware filter row */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-row-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      min-width: 68px;
+      white-space: nowrap;
+    }
+    .hw-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+    .hw-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .hw-btn:hover {
+      border-color: #a9b8d6;
+      color: var(--text);
+      background: #fff;
+    }
+    .hw-btn.active {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+    }
+    .hw-btn.active .hw-count {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+    .hw-btn.zero:not(.active) {
+      opacity: 0.45;
+    }
+    .hw-count {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.12);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .controls-divider {
+      height: 1px;
+      background: var(--border);
+      margin: -2px 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 380px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface-subtle);
+      outline: none;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 14px;
+    }
+    select.ctrl-select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface-subtle);
+      cursor: pointer;
+      outline: none;
+    }
+    select.ctrl-select:focus { border-color: var(--accent); }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+    }
+    .view-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .view-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    /* Category Chart Card */
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chart-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .chart-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .bar-chart {
+      display: grid;
+      gap: 10px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 205px 1fr 105px;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .bar-label {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-track {
+      height: 18px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .bar-val {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    /* Section / Table */
+    .category-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .section-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #fcfdff;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cat-pill {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .section-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+      font-size: 13px;
+    }
+    thead th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      user-select: none;
+    }
+    thead th.sortable {
+      cursor: pointer;
+    }
+    thead th.sortable:hover {
+      color: var(--accent);
+    }
+    thead th .sort-arrow {
+      margin-left: 4px;
+      font-size: 10px;
+      opacity: 0.45;
+    }
+    thead th.sorted .sort-arrow {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+    tbody tr:last-child { border-bottom: 0; }
+    tbody tr:hover { background: #f8faff; }
+
+    tbody td {
+      padding: 13px 14px;
+      vertical-align: middle;
+    }
+    .col-rank {
+      width: 48px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+    .rank-badge.r1 { background: #fef3c7; color: #92400e; }
+    .rank-badge.r2 { background: #e2e8f0; color: #334155; }
+    .rank-badge.r3 { background: #ffedd5; color: #9a3412; }
+
+    .title-main {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .title-en {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .sales-cell {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sales-bar-mini {
+      width: 96px;
+      height: 5px;
+      background: #e5e9f2;
+      border-radius: 999px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .sales-bar-mini > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+    }
+    .sales-note {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: normal;
+      max-width: 150px;
+    }
+
+    .year-cell {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .price-note {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: normal;
+      max-width: 190px;
+    }
+
+    .platforms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-width: 220px;
+    }
+    .plat-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .plat-nintendo { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .plat-ps { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .plat-xbox { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .plat-pc { background: #f3f4f6; color: #374151; border-color: #d1d5db; }
+    .plat-mobile { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .plat-retro { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+
+    .rating-wrap {
+      min-width: 140px;
+    }
+    .rating-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+    .rating-badge.good { background: var(--good-bg); color: var(--good); }
+    .rating-badge.mid { background: var(--mid-bg); color: var(--mid); }
+    .rating-badge.low { background: var(--low-bg); color: var(--low); }
+    .rating-badge.na { background: var(--na-bg); color: var(--na); }
+    .rating-track {
+      width: 100%;
+      max-width: 118px;
+      height: 5px;
+      background: #e5e9f2;
+      border-radius: 999px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .rating-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .rating-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      max-width: 170px;
+      line-height: 1.35;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    footer.notes {
+      margin-top: 28px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    footer.notes h2 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 800;
+    }
+    footer.notes ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .bar-row { grid-template-columns: 150px 1fr 88px; }
+      header.hero { padding: 24px 20px; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-value { font-size: 20px; }
+      .bar-row { grid-template-columns: 120px 1fr 74px; gap: 8px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <svg class="hero-art" viewBox="0 0 1240 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="ctrlGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#a855f7" stop-opacity="0.22" />
+          </linearGradient>
+          <linearGradient id="coinGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.88" />
+          </linearGradient>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Decorative pixel blocks / Tetris shapes on right -->
+        <g opacity="0.28">
+          <!-- L-block -->
+          <rect x="820" y="22" width="22" height="22" rx="4" fill="#38bdf8" />
+          <rect x="820" y="46" width="22" height="22" rx="4" fill="#38bdf8" />
+          <rect x="820" y="70" width="22" height="22" rx="4" fill="#38bdf8" />
+          <rect x="844" y="70" width="22" height="22" rx="4" fill="#38bdf8" />
+          <!-- T-block -->
+          <rect x="1110" y="160" width="20" height="20" rx="4" fill="#f472b6" />
+          <rect x="1132" y="160" width="20" height="20" rx="4" fill="#f472b6" />
+          <rect x="1154" y="160" width="20" height="20" rx="4" fill="#f472b6" />
+          <rect x="1132" y="138" width="20" height="20" rx="4" fill="#f472b6" />
+          <!-- Z-block top right -->
+          <rect x="1142" y="26" width="18" height="18" rx="4" fill="#4ade80" />
+          <rect x="1162" y="26" width="18" height="18" rx="4" fill="#4ade80" />
+          <rect x="1162" y="46" width="18" height="18" rx="4" fill="#4ade80" />
+          <rect x="1182" y="46" width="18" height="18" rx="4" fill="#4ade80" />
+          <!-- Floating square pixels -->
+          <rect x="758" y="152" width="16" height="16" rx="3" fill="#fde047" />
+          <rect x="780" y="168" width="12" height="12" rx="3" fill="#fb7185" />
+          <rect x="1084" y="34" width="12" height="12" rx="3" fill="#22d3ee" />
+          <rect x="896" y="182" width="14" height="14" rx="3" fill="#c084fc" />
+        </g>
+
+        <!-- Glowing Coin & Star -->
+        <g filter="url(#glow)" opacity="0.9">
+          <circle cx="888" cy="48" r="15" fill="url(#coinGrad)" />
+          <circle cx="888" cy="48" r="10" fill="none" stroke="#fef9c3" stroke-width="2" />
+          <rect x="886" y="42" width="4" height="12" rx="1.5" fill="#b45309" />
+          <!-- 4-point sparkles -->
+          <path d="M936 28 L939 36 L947 39 L939 42 L936 50 L933 42 L925 39 L933 36 Z" fill="#fef08a" />
+          <path d="M1196 108 L1198 114 L1204 116 L1198 118 L1196 124 L1194 118 L1188 116 L1194 114 Z" fill="#a5f3fc" />
+          <path d="M842 184 L844 189 L849 191 L844 193 L842 198 L840 193 L835 191 L840 189 Z" fill="#fbcfe8" />
+        </g>
+
+        <!-- Stylized Game Controller Silhouette -->
+        <g transform="translate(918, 66) rotate(-11)">
+          <!-- Soft ring aura -->
+          <ellipse cx="118" cy="68" rx="126" ry="74" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-dasharray="6 8" />
+          <!-- Controller body -->
+          <path d="M52,22 L184,22 C214,22 234,54 226,98 C221,124 202,134 184,122 L158,98 L78,98 L52,122 C34,134 15,124 10,98 C2,54 22,22 52,22 Z"
+                fill="url(#ctrlGrad)" stroke="rgba(255,255,255,0.46)" stroke-width="3" stroke-linejoin="round" />
+          <!-- D-Pad -->
+          <g fill="#f8fafc" opacity="0.9">
+            <rect x="47" y="42" width="14" height="36" rx="3" />
+            <rect x="36" y="53" width="36" height="14" rx="3" />
+          </g>
+          <!-- Center pills -->
+          <rect x="98" y="56" width="15" height="6" rx="3" fill="rgba(255,255,255,0.65)" />
+          <rect x="122" y="56" width="15" height="6" rx="3" fill="rgba(255,255,255,0.65)" />
+          <!-- Colorful ABXY buttons -->
+          <circle cx="178" cy="43" r="8" fill="#facc15" />
+          <circle cx="195" cy="59" r="8" fill="#fb7185" />
+          <circle cx="178" cy="75" r="8" fill="#4ade80" />
+          <circle cx="161" cy="59" r="8" fill="#38bdf8" />
+          <!-- Analog sticks -->
+          <circle cx="88" cy="82" r="12" fill="rgba(15,23,42,0.45)" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" />
+          <circle cx="148" cy="82" r="12" fill="rgba(15,23,42,0.45)" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" />
+        </g>
+
+        <!-- Pixel Heart bottom left accent -->
+        <g transform="translate(718, 30) scale(1.1)" opacity="0.52">
+          <path d="M12 21s-7.2-4.6-9.5-9C.7 8.4 2.8 4.5 6.8 4.5c2.2 0 3.9 1.2 5.2 2.9 1.3-1.7 3-2.9 5.2-2.9 4 0 6.1 3.9 4.3 7.5-2.3 4.4-9.5 9-9.5 9z" fill="#fb7185" />
+        </g>
+        <!-- Trophy icon floating -->
+        <g transform="translate(1062, 174) scale(0.95)" opacity="0.55">
+          <path d="M12 2h12v6c0 4.5-2.7 7.6-6 8.3V19h4v3H14v-3h4v-2.7c-3.3-.7-6-3.8-6-8.3V2z" fill="#fde047" transform="translate(-12, 0)" />
+        </g>
+        <!-- Pixel diagonal streak lines -->
+        <g stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round">
+          <line x1="680" y1="210" x2="730" y2="178" />
+          <line x1="705" y1="216" x2="742" y2="192" />
+          <line x1="1152" y1="196" x2="1210" y2="158" />
+        </g>
+      </svg>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">🎮 Global Best-Selling Video Games</div>
+        <h1>世界で売れたゲーム 比較一覧</h1>
+        <p>
+          主要7カテゴリーから世界累計売上の高い各5タイトル（計35タイトル）を厳選し、
+          発売年度・価格・対応機種・プレイヤー評価（Metacritic ユーザースコア）を一覧比較できるページです。
+        </p>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="controls">
+      <div class="filter-row">
+        <span class="filter-row-label">ジャンル</span>
+        <div class="tabs" id="categoryTabs"></div>
+      </div>
+      <div class="controls-divider"></div>
+      <div class="filter-row">
+        <span class="filter-row-label">対応ハード</span>
+        <div class="hw-tabs" id="hardwareTabs"></div>
+      </div>
+      <div class="controls-divider"></div>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="タイトル・機種・補足で絞り込み..." />
+          </div>
+          <select id="sortSelect" class="ctrl-select" aria-label="並び替え">
+            <option value="sales_desc">並び替え: 累計売上（多い順）</option>
+            <option value="sales_asc">並び替え: 累計売上（少ない順）</option>
+            <option value="year_desc">並び替え: 発売年度（新しい順）</option>
+            <option value="year_asc">並び替え: 発売年度（古い順）</option>
+            <option value="price_asc">並び替え: 参考価格（安い順）</option>
+            <option value="price_desc">並び替え: 参考価格（高い順）</option>
+            <option value="rating_desc">並び替え: プレイヤー評価（高い順）</option>
+            <option value="rating_asc">並び替え: プレイヤー評価（低い順）</option>
+          </select>
+        </div>
+        <div class="view-toggle" role="group" aria-label="表示切替">
+          <button class="view-btn active" id="viewGroupedBtn" type="button">カテゴリー別</button>
+          <button class="view-btn" id="viewFlatBtn" type="button">横断比較表</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="chart-card" id="chartCard">
+      <div class="chart-header">
+        <h2 class="chart-title" id="chartTitle">カテゴリー別 TOP5 合計売上比較</h2>
+        <span class="chart-sub" id="chartSub">単位：億本（概算・合算タイトル含む）</span>
+      </div>
+      <div class="bar-chart" id="barChart"></div>
+    </section>
+
+    <main id="contentArea"></main>
+
+    <footer class="notes">
+      <h2>データ出典・注記（2026年時点の公開資料をもとに作成）</h2>
+      <ul>
+        <li><strong>売上本数</strong>：Wikipedia「List of best-selling video games」、各社決算・IR（任天堂、Capcom、CD Projekt、Take-Two 等）の累計値を参照。<em>テトリス</em>は全バージョン合算推計、<em>スーパーマリオブラザーズ</em>はFC/NES単体4,024万本にGBC/GBA等の移植版を加えた合算値、<em>ソニック（1991）</em>は移植・モバイル合算、<em>マリオカート8 / デラックス</em>および<em>Wii Fit / Plus</em>は合算値、<em>GTA VI</em>は発売初日公式3,250万本・初月推計約6,100万本超（Alinea Analytics）、<em>PUBG</em>・<em>オーバーウォッチ</em>は基本プレイ無料化前の有料販売本数、<em>ARK: Survival Evolved</em>は無料配布・プロモーション分を除いた有料販売推計値（約3,800万本）です。</li>
+        <li><strong>価格</strong>：日本国内の参考定価・標準価格（発売時税込または税抜、もしくはSteam/CS標準価格帯）。レトロ作品は発売当時の希望小売価格、基本無料移行タイトルは有料販売時の価格を記載しています。セール・DLC・機種差により変動します。</li>
+        <li><strong>対応機種</strong>：オリジナルおよび主な移植・リマスター・マルチプラットフォーム展開機種を記載しています。</li>
+        <li><strong>プレイヤー評価</strong>：Metacriticのユーザースコア（10点満点）の主要機種における代表値・中央付近の値です。機種により数値は前後します。集計対象外のレトロ作品（<em>ポケットモンスター 赤・緑・青・ピカチュウ</em>）は「—」とし、参考としてGBAリメイク版の値を補足しています。また、発売初期の不具合や仕様論争等によるレビュー爆撃の影響を受けた作品には注記を付しています。</li>
+      </ul>
+    </footer>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { id: "action", name: "オープンワールド・ADV", short: "オープンワールド", color: "#2563eb" },
+      { id: "scroll", name: "アクション・スクロール", short: "スクロール", color: "#ea580c" },
+      { id: "rpg", name: "RPG", short: "RPG", color: "#7c3aed" },
+      { id: "shooter", name: "シューティング（FPS・TPS）", short: "シューティング", color: "#dc2626" },
+      { id: "racing_sports", name: "レース・スポーツ", short: "レース・スポーツ", color: "#059669" },
+      { id: "sandbox_party", name: "サンドボックス・シム・パーティ", short: "サンドボックス等", color: "#0891b2" },
+      { id: "puzzle_other", name: "パズル・その他", short: "パズル・その他", color: "#ca8a04" }
+    ];
+
+    const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+    const HARDWARES = [
+      { id: "all", label: "全ハード" },
+      { id: "switch", label: "Switch" },
+      { id: "ps", label: "PlayStation" },
+      { id: "xbox", label: "Xbox" },
+      { id: "pc", label: "PC" },
+      { id: "wii_ds", label: "Wii / DS" },
+      { id: "mobile", label: "モバイル" },
+      { id: "retro", label: "レトロ機" }
+    ];
+    const HW_MAP = Object.fromEntries(HARDWARES.map(h => [h.id, h]));
+
+    // sales: 万本単位 (numeric)
+    // price: JPY numeric reference (for sorting)
+    // rating: Metacritic User Score (0-10) or null
+    const GAMES = [
+      // 1. アクション・アドベンチャー
+      {
+        category: "action",
+        titleJa: "グランド・セフト・オートV",
+        titleEn: "Grand Theft Auto V",
+        sales: 23500,
+        salesText: "約2億3,500万本",
+        salesNote: "複数世代合計",
+        year: 2013,
+        price: 4990,
+        priceText: "¥4,990（参考）",
+        priceNote: "海外定価 $59.99 / 廉価版あり",
+        platforms: [
+          { label: "PS3 / PS4 / PS5", type: "ps" },
+          { label: "Xbox 360 / One / X|S", type: "xbox" },
+          { label: "PC", type: "pc" }
+        ],
+        rating: 8.3,
+        ratingNote: "PC/CS代表値"
+      },
+      {
+        category: "action",
+        titleJa: "レッド・デッド・リデンプション2",
+        titleEn: "Red Dead Redemption 2",
+        sales: 8900,
+        salesText: "約8,900万本",
+        salesNote: "世界累計出荷/販売",
+        year: 2018,
+        price: 8618,
+        priceText: "¥8,618（発売時）",
+        priceNote: "海外定価 $59.99",
+        platforms: [
+          { label: "PS4", type: "ps" },
+          { label: "Xbox One", type: "xbox" },
+          { label: "PC", type: "pc" }
+        ],
+        rating: 8.9,
+        ratingNote: "高評価（ストーリー・世界観）"
+      },
+      {
+        category: "action",
+        titleJa: "グランド・セフト・オートVI",
+        titleEn: "Grand Theft Auto VI",
+        sales: 6100,
+        salesText: "約6,100万本（推計）",
+        salesNote: "初日公式3,250万本 / 初月推計",
+        year: 2026,
+        price: 9800,
+        priceText: "¥9,800（通常版）",
+        priceNote: "2026年11月19日発売（税込）",
+        platforms: [
+          { label: "PS5", type: "ps" },
+          { label: "Xbox Series X|S", type: "xbox" }
+        ],
+        rating: 5.4,
+        ratingNote: "批評家99 / 30fps等で賛否両論"
+      },
+      {
+        category: "action",
+        titleJa: "サイバーパンク2077",
+        titleEn: "Cyberpunk 2077",
+        sales: 4000,
+        salesText: "約4,000万本",
+        salesNote: "CDPR発表（2026年時点）",
+        year: 2020,
+        price: 8778,
+        priceText: "¥8,778（通常版）",
+        priceNote: "海外定価 $59.99",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "PS4 / PS5", type: "ps" },
+          { label: "Xbox One / X|S", type: "xbox" },
+          { label: "Switch 2", type: "nintendo" }
+        ],
+        rating: 7.2,
+        ratingNote: "修正・DLC後に評価大幅回復"
+      },
+      {
+        category: "action",
+        titleJa: "ゼルダの伝説 ブレス オブ ザ ワイルド",
+        titleEn: "The Legend of Zelda: Breath of the Wild",
+        sales: 3598,
+        salesText: "約3,598万本",
+        salesNote: "Switch + Wii U合算",
+        year: 2017,
+        price: 7678,
+        priceText: "¥7,678（税込）",
+        priceNote: "海外定価 $59.99",
+        platforms: [
+          { label: "Switch", type: "nintendo" },
+          { label: "Wii U", type: "nintendo" }
+        ],
+        rating: 8.7,
+        ratingNote: "Switch版"
+      },
+
+      // 2. アクション・スクロール
+      {
+        category: "scroll",
+        titleJa: "スーパーマリオブラザーズ",
+        titleEn: "Super Mario Bros.",
+        sales: 5800,
+        salesText: "約5,800万本",
+        salesNote: "FC/NES単体4,024万＋GBC/GBA等移植合算",
+        year: 1985,
+        price: 4900,
+        priceText: "¥4,900（当時・税抜）",
+        priceNote: "1985年FC発売時価格",
+        platforms: [
+          { label: "ファミコン / NES", type: "retro" },
+          { label: "Switch Online 等", type: "nintendo" }
+        ],
+        rating: 8.6,
+        ratingNote: "クラシック移植版参考値"
+      },
+      {
+        category: "scroll",
+        titleJa: "ソニック・ザ・ヘッジホッグ",
+        titleEn: "Sonic the Hedgehog",
+        sales: 4000,
+        salesText: "約4,000万本+",
+        salesNote: "確定内訳3,350万＋後年移植等含",
+        year: 1991,
+        price: 6000,
+        priceText: "¥6,000（当時・税抜）",
+        priceNote: "1991年MD発売時価格",
+        platforms: [
+          { label: "メガドライブ / Genesis", type: "retro" },
+          { label: "Switch / PS / Xbox / PC", type: "pc" },
+          { label: "モバイル", type: "mobile" }
+        ],
+        rating: 7.9,
+        ratingNote: "移植版参考値（7.5〜8.3）"
+      },
+      {
+        category: "scroll",
+        titleJa: "New スーパーマリオブラザーズ",
+        titleEn: "New Super Mario Bros.",
+        sales: 3080,
+        salesText: "約3,080万本",
+        salesNote: "任天堂公式・DS単体",
+        year: 2006,
+        price: 4800,
+        priceText: "¥4,800（税込）",
+        priceNote: "DS発売時定価",
+        platforms: [
+          { label: "Nintendo DS", type: "nintendo" },
+          { label: "Wii U VC", type: "nintendo" }
+        ],
+        rating: 8.4,
+        ratingNote: "DS版（王道2Dマリオ復活）"
+      },
+      {
+        category: "scroll",
+        titleJa: "スーパーマリオ オデッセイ",
+        titleEn: "Super Mario Odyssey",
+        sales: 3050,
+        salesText: "約3,050万本",
+        salesNote: "任天堂公式・Switch",
+        year: 2017,
+        price: 6578,
+        priceText: "¥6,578（税込）",
+        priceNote: "海外定価 $59.99",
+        platforms: [
+          { label: "Switch", type: "nintendo" }
+        ],
+        rating: 8.9,
+        ratingNote: "Switch版（批評・ユーザー共高評価）"
+      },
+      {
+        category: "scroll",
+        titleJa: "New スーパーマリオブラザーズ Wii",
+        titleEn: "New Super Mario Bros. Wii",
+        sales: 3032,
+        salesText: "約3,032万本",
+        salesNote: "任天堂公式・Wii",
+        year: 2009,
+        price: 5800,
+        priceText: "¥5,800（税込）",
+        priceNote: "Wii発売時定価",
+        platforms: [
+          { label: "Wii", type: "nintendo" }
+        ],
+        rating: 9.0,
+        ratingNote: "Wii版（最大4人協力が好評）"
+      },
+
+      // 3. RPG
+      {
+        category: "rpg",
+        titleJa: "ウィッチャー3 ワイルドハント",
+        titleEn: "The Witcher 3: Wild Hunt",
+        sales: 6500,
+        salesText: "約6,500万本",
+        salesNote: "シリーズ累計9,000万超",
+        year: 2015,
+        price: 8856,
+        priceText: "¥8,856（発売時）",
+        priceNote: "海外定価 $59.99 / 次世代更新有",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "PS4 / PS5", type: "ps" },
+          { label: "Xbox One / X|S", type: "xbox" },
+          { label: "Switch", type: "nintendo" }
+        ],
+        rating: 9.3,
+        ratingNote: "PC/CSで9.2〜9.4の超高評価"
+      },
+      {
+        category: "rpg",
+        titleJa: "The Elder Scrolls V: Skyrim",
+        titleEn: "The Elder Scrolls V: Skyrim",
+        sales: 6000,
+        salesText: "約6,000万本",
+        salesNote: "各エディション累計",
+        year: 2011,
+        price: 7980,
+        priceText: "¥7,980（発売時）",
+        priceNote: "海外定価 $59.99",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "PS3 / PS4 / PS5", type: "ps" },
+          { label: "Xbox 360 / One / X|S", type: "xbox" },
+          { label: "Switch", type: "nintendo" }
+        ],
+        rating: 8.5,
+        ratingNote: "各機種8.3〜8.6"
+      },
+      {
+        category: "rpg",
+        titleJa: "ホグワーツ・レガシー",
+        titleEn: "Hogwarts Legacy",
+        sales: 4000,
+        salesText: "約4,000万本",
+        salesNote: "オープンワールド・アクションRPG",
+        year: 2023,
+        price: 8778,
+        priceText: "¥8,778（通常版）",
+        priceNote: "PS5版参考 $69.99",
+        platforms: [
+          { label: "PS4 / PS5", type: "ps" },
+          { label: "Xbox One / X|S", type: "xbox" },
+          { label: "Switch", type: "nintendo" },
+          { label: "PC", type: "pc" }
+        ],
+        rating: 8.3,
+        ratingNote: "各機種平均8.0〜8.5"
+      },
+      {
+        category: "rpg",
+        titleJa: "Fallout 4",
+        titleEn: "Fallout 4",
+        sales: 3500,
+        salesText: "約3,500万本",
+        salesNote: "Bethesda発表",
+        year: 2015,
+        price: 8778,
+        priceText: "¥8,778（発売時）",
+        priceNote: "海外定価 $59.99",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "PS4 / PS5", type: "ps" },
+          { label: "Xbox One / X|S", type: "xbox" }
+        ],
+        rating: 6.3,
+        ratingNote: "機種差あり（5.5〜7.0）"
+      },
+      {
+        category: "rpg",
+        titleJa: "ポケットモンスター 赤・緑・青・ピカチュウ",
+        titleEn: "Pokémon Red / Green / Blue / Yellow",
+        sales: 4752,
+        salesText: "約4,752万本",
+        salesNote: "GB版4作4,602万＋3DS VC 150万",
+        year: 1996,
+        price: 3900,
+        priceText: "¥3,900（当時・税抜）",
+        priceNote: "1996年GB発売時価格（ピカチュウ¥3,000）",
+        platforms: [
+          { label: "Game Boy", type: "retro" },
+          { label: "3DS VC", type: "nintendo" }
+        ],
+        rating: null,
+        ratingNote: "集計対象外（参考: GBAリメイク 8.5）"
+      },
+      // 4. シューティング（FPS・TPS）
+      {
+        category: "shooter",
+        titleJa: "PUBG: Battlegrounds",
+        titleEn: "PUBG: Battlegrounds",
+        sales: 7500,
+        salesText: "約7,500万本",
+        salesNote: "基本無料化前の有料販売",
+        year: 2017,
+        price: 3300,
+        priceText: "¥3,300 → 無料",
+        priceNote: "2022年より基本プレイ無料",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "PS4 / PS5", type: "ps" },
+          { label: "Xbox One / X|S", type: "xbox" }
+        ],
+        rating: 4.6,
+        ratingNote: "最適化・チート対策で伸び悩み"
+      },
+      {
+        category: "shooter",
+        titleJa: "オーバーウォッチ",
+        titleEn: "Overwatch",
+        sales: 5000,
+        salesText: "約5,000万本",
+        salesNote: "初代有料版累計",
+        year: 2016,
+        price: 5280,
+        priceText: "¥5,280 → 無料",
+        priceNote: "PC通常版参考（2へ移行）",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "PS4", type: "ps" },
+          { label: "Xbox One", type: "xbox" },
+          { label: "Switch", type: "nintendo" }
+        ],
+        rating: 6.6,
+        ratingNote: "PC初代（メディア評価は高水準）"
+      },
+      {
+        category: "shooter",
+        titleJa: "コール オブ デューティ ブラックオプスIII",
+        titleEn: "Call of Duty: Black Ops III",
+        sales: 4300,
+        salesText: "約4,300万本",
+        salesNote: "CoDシリーズ個別最高水準",
+        year: 2015,
+        price: 8690,
+        priceText: "¥8,690（発売時）",
+        priceNote: "海外定価 $59.99",
+        platforms: [
+          { label: "PS3 / PS4", type: "ps" },
+          { label: "Xbox 360 / One", type: "xbox" },
+          { label: "PC", type: "pc" }
+        ],
+        rating: 5.5,
+        ratingNote: "ゾンビモード高評価・賛否分かれる"
+      },
+      {
+        category: "shooter",
+        titleJa: "コール オブ デューティ モダン・ウォーフェア",
+        titleEn: "Call of Duty: Modern Warfare (2019)",
+        sales: 4100,
+        salesText: "約4,100万本",
+        salesNote: "2019年リブート版",
+        year: 2019,
+        price: 8690,
+        priceText: "¥8,690（発売時）",
+        priceNote: "海外定価 $59.99",
+        platforms: [
+          { label: "PS4", type: "ps" },
+          { label: "Xbox One", type: "xbox" },
+          { label: "PC", type: "pc" }
+        ],
+        rating: 3.9,
+        ratingNote: "批評家高評価・ユーザーは賛否両論"
+      },
+      {
+        category: "shooter",
+        titleJa: "PAYDAY 2",
+        titleEn: "PAYDAY 2",
+        sales: 4000,
+        salesText: "約4,000万本+",
+        salesNote: "複数機種累計",
+        year: 2013,
+        price: 1200,
+        priceText: "¥1,200（Steam標準）",
+        priceNote: "海外定価 $9.99 / セール多数",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "PS3 / PS4", type: "ps" },
+          { label: "Xbox 360 / One", type: "xbox" },
+          { label: "Switch", type: "nintendo" }
+        ],
+        rating: 7.0,
+        ratingNote: "PC版（Steamは「非常に好評」）"
+      },
+
+      // 5. レース・スポーツ
+      {
+        category: "racing_sports",
+        titleJa: "Wii Sports",
+        titleEn: "Wii Sports",
+        sales: 8290,
+        salesText: "約8,290万本",
+        salesNote: "単一機種として歴代1位",
+        year: 2006,
+        price: 4800,
+        priceText: "¥4,800（日本単体）",
+        priceNote: "海外はWii本体に同梱",
+        platforms: [
+          { label: "Wii", type: "nintendo" }
+        ],
+        rating: 7.4,
+        ratingNote: "Wii版"
+      },
+      {
+        category: "racing_sports",
+        titleJa: "マリオカート8 / デラックス",
+        titleEn: "Mario Kart 8 / Deluxe",
+        sales: 8046,
+        salesText: "約8,046万本",
+        salesNote: "Wii U 846万＋Switch 7,200万",
+        year: 2014,
+        price: 6578,
+        priceText: "¥6,578（デラックス）",
+        priceNote: "海外定価 $59.99",
+        platforms: [
+          { label: "Wii U", type: "nintendo" },
+          { label: "Switch", type: "nintendo" }
+        ],
+        rating: 8.6,
+        ratingNote: "デラックス版（Switch）"
+      },
+      {
+        category: "racing_sports",
+        titleJa: "Wii Fit / Wii Fit Plus",
+        titleEn: "Wii Fit / Wii Fit Plus",
+        sales: 4380,
+        salesText: "約4,380万本",
+        salesNote: "2作合算値",
+        year: 2007,
+        price: 8800,
+        priceText: "¥8,800（ボード同梱）",
+        priceNote: "バランスWiiボード同梱版",
+        platforms: [
+          { label: "Wii", type: "nintendo" }
+        ],
+        rating: 7.6,
+        ratingNote: "Wii Fit初代"
+      },
+      {
+        category: "racing_sports",
+        titleJa: "マリオカートWii",
+        titleEn: "Mario Kart Wii",
+        sales: 3738,
+        salesText: "約3,738万本",
+        salesNote: "任天堂公式・Wii",
+        year: 2008,
+        price: 5800,
+        priceText: "¥5,800（ハンドル同梱）",
+        priceNote: "Wiiハンドル同梱版定価",
+        platforms: [
+          { label: "Wii", type: "nintendo" }
+        ],
+        rating: 8.3,
+        ratingNote: "Wii版"
+      },
+      {
+        category: "racing_sports",
+        titleJa: "Wii Sports Resort",
+        titleEn: "Wii Sports Resort",
+        sales: 3314,
+        salesText: "約3,314万本",
+        salesNote: "任天堂公式・Wii",
+        year: 2009,
+        price: 4800,
+        priceText: "¥4,800（税込）",
+        priceNote: "Wiiモーションプラス同梱",
+        platforms: [
+          { label: "Wii", type: "nintendo" }
+        ],
+        rating: 8.6,
+        ratingNote: "Wii版（8.4〜8.9）"
+      },
+
+      // 6. サンドボックス・シム・パーティ
+      {
+        category: "sandbox_party",
+        titleJa: "マインクラフト",
+        titleEn: "Minecraft",
+        sales: 42500,
+        salesText: "約4億2,500万本",
+        salesNote: "単一タイトルとして世界歴代1位",
+        year: 2011,
+        price: 3960,
+        priceText: "¥3,960（PC/Switch）",
+        priceNote: "モバイル版は別価格帯",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "Switch", type: "nintendo" },
+          { label: "PS4 / PS5", type: "ps" },
+          { label: "Xbox One / X|S", type: "xbox" },
+          { label: "モバイル", type: "mobile" }
+        ],
+        rating: 7.8,
+        ratingNote: "PC/Java版平均（7.5〜8.1）"
+      },
+      {
+        category: "sandbox_party",
+        titleJa: "テラリア",
+        titleEn: "Terraria",
+        sales: 7000,
+        salesText: "約7,000万本",
+        salesNote: "マルチ累計",
+        year: 2011,
+        price: 1200,
+        priceText: "¥980〜¥4,180",
+        priceNote: "PC版は安価・CS版は高め",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "Switch", type: "nintendo" },
+          { label: "PS3 / PS4 / PS5", type: "ps" },
+          { label: "Xbox 360 / One", type: "xbox" },
+          { label: "モバイル", type: "mobile" }
+        ],
+        rating: 8.3,
+        ratingNote: "Steamでは「圧倒的に好評(97%)」"
+      },
+      {
+        category: "sandbox_party",
+        titleJa: "あつまれ どうぶつの森",
+        titleEn: "Animal Crossing: New Horizons",
+        sales: 5063,
+        salesText: "約5,063万本",
+        salesNote: "任天堂公式・Switch",
+        year: 2020,
+        price: 6578,
+        priceText: "¥6,578（税込）",
+        priceNote: "海外定価 $59.99",
+        platforms: [
+          { label: "Switch", type: "nintendo" }
+        ],
+        rating: 5.9,
+        ratingNote: "1本体1島制限への反発で低下"
+      },
+      {
+        category: "sandbox_party",
+        titleJa: "スターデューバレー",
+        titleEn: "Stardew Valley",
+        sales: 5000,
+        salesText: "約5,000万本",
+        salesNote: "個人開発発の大ヒット",
+        year: 2016,
+        price: 1480,
+        priceText: "¥1,480（標準）",
+        priceNote: "海外定価 $14.99",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "Switch", type: "nintendo" },
+          { label: "PS4 / Vita", type: "ps" },
+          { label: "Xbox One", type: "xbox" },
+          { label: "モバイル", type: "mobile" }
+        ],
+        rating: 8.8,
+        ratingNote: "各機種8.6〜9.0の高評価"
+      },
+      {
+        category: "sandbox_party",
+        titleJa: "ARK: Survival Evolved",
+        titleEn: "ARK: Survival Evolved",
+        sales: 3800,
+        salesText: "約3,800万本",
+        salesNote: "有料販売のみ（無料配布分除く）",
+        year: 2017,
+        price: 1700,
+        priceText: "¥1,700（Steam標準）",
+        priceNote: "海外定価 $14.99 / CS版別途",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "PS4", type: "ps" },
+          { label: "Xbox One", type: "xbox" },
+          { label: "Switch", type: "nintendo" },
+          { label: "モバイル", type: "mobile" }
+        ],
+        rating: 4.2,
+        ratingNote: "PS4中心（Steamは「非常に好評(83%)」）"
+      },
+
+      // 7. パズル・その他
+      {
+        category: "puzzle_other",
+        titleJa: "テトリス",
+        titleEn: "Tetris",
+        sales: 52000,
+        salesText: "約5億2,000万本",
+        salesNote: "パズル / 全機種・全版累計推計",
+        year: 1984,
+        price: 3000,
+        priceText: "約¥3,000（GB版参考）",
+        priceNote: "無料版〜有料版まで多様",
+        platforms: [
+          { label: "GB / FC / 各任天堂機", type: "retro" },
+          { label: "PC", type: "pc" },
+          { label: "PS / Xbox", type: "ps" },
+          { label: "モバイル", type: "mobile" }
+        ],
+        rating: 8.3,
+        ratingNote: "1988年PC版参考値（版差大）"
+      },
+      {
+        category: "puzzle_other",
+        titleJa: "ヒューマン フォール フラット",
+        titleEn: "Human: Fall Flat",
+        sales: 5500,
+        salesText: "約5,500万本",
+        salesNote: "物理パズル / 協力プレイ人気",
+        year: 2016,
+        price: 2050,
+        priceText: "¥1,530〜¥2,530",
+        priceNote: "Steam/CS版標準価格帯",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "Switch", type: "nintendo" },
+          { label: "PS4 / PS5", type: "ps" },
+          { label: "Xbox One / X|S", type: "xbox" },
+          { label: "モバイル", type: "mobile" }
+        ],
+        rating: 7.2,
+        ratingNote: "PC版参考値"
+      },
+      {
+        category: "puzzle_other",
+        titleJa: "大乱闘スマッシュブラザーズ SPECIAL",
+        titleEn: "Super Smash Bros. Ultimate",
+        sales: 3850,
+        salesText: "約3,850万本",
+        salesNote: "格闘ゲーム / 任天堂公式",
+        year: 2018,
+        price: 7920,
+        priceText: "¥7,920（税込）",
+        priceNote: "海外定価 $59.99",
+        platforms: [
+          { label: "Switch", type: "nintendo" }
+        ],
+        rating: 8.6,
+        ratingNote: "Switch版（ボリューム・対戦性高評価）"
+      },
+      {
+        category: "puzzle_other",
+        titleJa: "モンスターハンター：ワールド",
+        titleEn: "Monster Hunter: World",
+        sales: 3080,
+        salesText: "約3,080万本",
+        salesNote: "ハンティングアクション / Capcom累計",
+        year: 2018,
+        price: 9698,
+        priceText: "¥9,698（発売時PS4）",
+        priceNote: "海外定価 $59.99 / 廉価・Steam版有",
+        platforms: [
+          { label: "PS4", type: "ps" },
+          { label: "Xbox One", type: "xbox" },
+          { label: "PC", type: "pc" }
+        ],
+        rating: 7.7,
+        ratingNote: "PC/PS4平均（7.6〜7.8）"
+      },
+      {
+        category: "puzzle_other",
+        titleJa: "It Takes Two",
+        titleEn: "It Takes Two",
+        sales: 3000,
+        salesText: "約3,000万本",
+        salesNote: "2人協力パズルアクション / 2021 GOTY",
+        year: 2021,
+        price: 4300,
+        priceText: "¥4,300（税込）",
+        priceNote: "1本で2人プレイ可（フレンドパス）",
+        platforms: [
+          { label: "PC", type: "pc" },
+          { label: "PS4 / PS5", type: "ps" },
+          { label: "Xbox One / X|S", type: "xbox" },
+          { label: "Switch", type: "nintendo" }
+        ],
+        rating: 8.9,
+        ratingNote: "各機種8.8〜9.0の高評価"
+      }
+    ];
+
+    const state = {
+      activeCat: "all",
+      activeHw: "all",
+      search: "",
+      sort: "sales_desc",
+      view: "grouped"
+    };
+
+    function matchesHardware(game, hwId) {
+      if (hwId === "all") return true;
+      return game.platforms.some(p => {
+        const label = p.label;
+        switch (hwId) {
+          case "switch": return /Switch/i.test(label);
+          case "ps": return /\bPS\b|PS[2-5]|Vita/i.test(label);
+          case "xbox": return /Xbox/i.test(label);
+          case "pc": return /\bPC\b/i.test(label);
+          case "wii_ds": return /Wii|Nintendo DS|3DS/i.test(label);
+          case "mobile": return p.type === "mobile" || /モバイル/.test(label);
+          case "retro": return p.type === "retro";
+          default: return true;
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function ratingClass(r) {
+      if (r === null) return "na";
+      if (r >= 8.0) return "good";
+      if (r >= 6.0) return "mid";
+      return "low";
+    }
+
+    function ratingColor(r) {
+      if (r === null) return "#94a3b8";
+      if (r >= 8.0) return "#059669";
+      if (r >= 6.0) return "#d97706";
+      return "#e11d48";
+    }
+
+    function formatOku(man) {
+      if (man >= 10000) {
+        return (man / 10000).toFixed(2) + "億本";
+      }
+      return Math.round(man).toLocaleString("ja-JP") + "万本";
+    }
+
+    function compareGames(a, b, sortKey) {
+      switch (sortKey) {
+        case "sales_desc": return b.sales - a.sales;
+        case "sales_asc": return a.sales - b.sales;
+        case "year_desc": return b.year - a.year || b.sales - a.sales;
+        case "year_asc": return a.year - b.year || b.sales - a.sales;
+        case "price_asc": return a.price - b.price || b.sales - a.sales;
+        case "price_desc": return b.price - a.price || b.sales - a.sales;
+        case "rating_desc":
+          if (a.rating === null && b.rating === null) return b.sales - a.sales;
+          if (a.rating === null) return 1;
+          if (b.rating === null) return -1;
+          return b.rating - a.rating || b.sales - a.sales;
+        case "rating_asc":
+          if (a.rating === null && b.rating === null) return b.sales - a.sales;
+          if (a.rating === null) return 1;
+          if (b.rating === null) return -1;
+          return a.rating - b.rating || b.sales - a.sales;
+        default: return b.sales - a.sales;
+      }
+    }
+
+    function getFilteredGames() {
+      const q = state.search.trim().toLowerCase();
+      return GAMES.filter(g => {
+        if (state.activeCat !== "all" && g.category !== state.activeCat) return false;
+        if (!matchesHardware(g, state.activeHw)) return false;
+        if (!q) return true;
+        const haystack = [
+          g.titleJa, g.titleEn, g.salesText, g.salesNote, g.priceText, g.priceNote,
+          g.ratingNote, String(g.year), CAT_MAP[g.category].name,
+          ...g.platforms.map(p => p.label)
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderHardwareTabs() {
+      const container = document.getElementById("hardwareTabs");
+      const basePool = GAMES.filter(g => state.activeCat === "all" || g.category === state.activeCat);
+      container.innerHTML = HARDWARES.map(h => {
+        const count = basePool.filter(g => matchesHardware(g, h.id)).length;
+        const isZero = count === 0;
+        return `
+          <button class="hw-btn ${state.activeHw === h.id ? "active" : ""} ${isZero ? "zero" : ""}" data-hw="${h.id}" type="button">
+            ${escapeHtml(h.label)}<span class="hw-count">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".hw-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeHw = btn.dataset.hw;
+          render();
+        });
+      });
+    }
+
+    function renderKPIs(filtered) {
+      const grid = document.getElementById("kpiGrid");
+      const totalSalesMan = filtered.reduce((acc, g) => acc + g.sales, 0);
+      const rated = filtered.filter(g => g.rating !== null);
+      const avgRating = rated.length
+        ? (rated.reduce((acc, g) => acc + g.rating, 0) / rated.length).toFixed(2)
+        : "—";
+      const years = filtered.map(g => g.year);
+      const yearSpan = years.length
+        ? (Math.min(...years) === Math.max(...years) ? `${Math.min(...years)}年` : `${Math.min(...years)}–${Math.max(...years)}`)
+        : "—";
+      const top = filtered.slice().sort((a, b) => b.sales - a.sales)[0];
+
+      const catText = state.activeCat === "all" ? `全${CATEGORIES.length}カテゴリー` : CAT_MAP[state.activeCat].short;
+      const hwText = state.activeHw === "all" ? "" : ` ／ ${HW_MAP[state.activeHw].label}`;
+
+      grid.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">表示タイトル数</div>
+          <div class="kpi-value">${filtered.length}<span style="font-size:14px;font-weight:700;color:var(--text-muted)"> / ${GAMES.length}作</span></div>
+          <div class="kpi-sub">${escapeHtml(catText + hwText)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">表示タイトル合計売上</div>
+          <div class="kpi-value">${formatOku(totalSalesMan)}</div>
+          <div class="kpi-sub">${top ? `最多: ${escapeHtml(top.titleJa)}` : "該当なし"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">平均プレイヤー評価</div>
+          <div class="kpi-value">${avgRating}<span style="font-size:14px;font-weight:700;color:var(--text-muted)"> / 10</span></div>
+          <div class="kpi-sub">集計対象 ${rated.length}タイトル</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">発売年度レンジ</div>
+          <div class="kpi-value">${yearSpan}</div>
+          <div class="kpi-sub">初代レトロから近年の大作まで</div>
+        </div>
+      `;
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("categoryTabs");
+      const allBtn = `
+        <button class="tab-btn ${state.activeCat === "all" ? "active" : ""}" data-cat="all" type="button">
+          すべて表示（${GAMES.length}）
+        </button>
+      `;
+      const catBtns = CATEGORIES.map(c => `
+        <button class="tab-btn ${state.activeCat === c.id ? "active" : ""}" data-cat="${c.id}" type="button">
+          <span class="tab-dot" style="background:${c.color}"></span>
+          ${escapeHtml(c.short)}（5）
+        </button>
+      `).join("");
+      container.innerHTML = allBtn + catBtns;
+
+      container.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeCat = btn.dataset.cat;
+          render();
+        });
+      });
+    }
+
+    function renderChart(filtered) {
+      const titleEl = document.getElementById("chartTitle");
+      const subEl = document.getElementById("chartSub");
+      const chart = document.getElementById("barChart");
+
+      if (!filtered.length) {
+        chart.innerHTML = `<div style="font-size:13px;color:var(--text-muted)">グラフを表示する対象がありません。</div>`;
+        return;
+      }
+
+      if (state.activeCat === "all") {
+        const hwLabel = state.activeHw === "all" ? "TOP5 " : `${HW_MAP[state.activeHw].label}対応 `;
+        titleEl.textContent = `カテゴリー別 ${hwLabel}合計売上比較`;
+        subEl.textContent = "全版合算タイトル（テトリス等）を含む概算累計";
+        const rows = CATEGORIES.map(c => {
+          const sum = filtered.filter(g => g.category === c.id).reduce((a, b) => a + b.sales, 0);
+          return { label: c.short, color: c.color, value: sum };
+        }).filter(r => r.value > 0).sort((a, b) => b.value - a.value);
+        const maxVal = Math.max(...rows.map(r => r.value), 1);
+
+        chart.innerHTML = rows.map(r => `
+          <div class="bar-row">
+            <div class="bar-label"><span class="cat-pill" style="background:${r.color}"></span>${escapeHtml(r.label)}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${(r.value / maxVal * 100).toFixed(1)}%;background:${r.color}"></div></div>
+            <div class="bar-val">${formatOku(r.value)}</div>
+          </div>
+        `).join("");
+      } else {
+        const cat = CAT_MAP[state.activeCat];
+        titleEl.textContent = `${cat.name}：売上本数比較`;
+        subEl.textContent = "該当カテゴリー内の累計販売本数（概算）";
+        const rows = filtered.slice().sort((a, b) => b.sales - a.sales);
+        const maxVal = Math.max(...rows.map(r => r.sales), 1);
+
+        chart.innerHTML = rows.map(g => `
+          <div class="bar-row">
+            <div class="bar-label" title="${escapeHtml(g.titleJa)}">${escapeHtml(g.titleJa)}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${(g.sales / maxVal * 100).toFixed(1)}%;background:${cat.color}"></div></div>
+            <div class="bar-val">${formatOku(g.sales)}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function headerArrow(keyBase) {
+      if (state.sort === keyBase + "_desc") return "▼";
+      if (state.sort === keyBase + "_asc") return "▲";
+      return "↕";
+    }
+
+    function isSorted(keyBase) {
+      return state.sort.startsWith(keyBase + "_");
+    }
+
+    function renderTableHtml(rows, showCategoryCol, maxSalesInSet) {
+      const thead = `
+        <thead>
+          <tr>
+            <th class="col-rank">#</th>
+            <th>タイトル</th>
+            ${showCategoryCol ? "<th>カテゴリー</th>" : ""}
+            <th class="sortable ${isSorted("sales") ? "sorted" : ""}" data-sort-base="sales">
+              世界累計売上<span class="sort-arrow">${headerArrow("sales")}</span>
+            </th>
+            <th class="sortable ${isSorted("year") ? "sorted" : ""}" data-sort-base="year">
+              発売年度<span class="sort-arrow">${headerArrow("year")}</span>
+            </th>
+            <th class="sortable ${isSorted("price") ? "sorted" : ""}" data-sort-base="price">
+              価格（参考）<span class="sort-arrow">${headerArrow("price")}</span>
+            </th>
+            <th>対応機種</th>
+            <th class="sortable ${isSorted("rating") ? "sorted" : ""}" data-sort-base="rating">
+              プレイヤー評価<span class="sort-arrow">${headerArrow("rating")}</span>
+            </th>
+          </tr>
+        </thead>
+      `;
+
+      const tbody = rows.map((g, idx) => {
+        const rank = idx + 1;
+        const rCls = rank === 1 ? "r1" : rank === 2 ? "r2" : rank === 3 ? "r3" : "";
+        const cat = CAT_MAP[g.category];
+        const salesPct = Math.max(4, Math.min(100, (g.sales / maxSalesInSet) * 100));
+        const rClass = ratingClass(g.rating);
+        const rColor = ratingColor(g.rating);
+        const ratingHtml = g.rating === null
+          ? `<span class="rating-badge na">—</span>`
+          : `<span class="rating-badge ${rClass}">${g.rating.toFixed(1)}<span style="font-size:10px;opacity:0.7">/10</span></span>
+             <div class="rating-track"><div class="rating-fill" style="width:${g.rating * 10}%;background:${rColor}"></div></div>`;
+
+        return `
+          <tr>
+            <td class="col-rank"><span class="rank-badge ${rCls}">${rank}</span></td>
+            <td>
+              <div class="title-main">${escapeHtml(g.titleJa)}</div>
+              <div class="title-en">${escapeHtml(g.titleEn)}</div>
+            </td>
+            ${showCategoryCol ? `<td><span class="cat-tag"><span class="cat-pill" style="background:${cat.color};width:7px;height:7px;"></span>${escapeHtml(cat.short)}</span></td>` : ""}
+            <td>
+              <div class="sales-cell">${escapeHtml(g.salesText)}</div>
+              <div class="sales-bar-mini"><span style="width:${salesPct.toFixed(1)}%;background:${cat.color}"></span></div>
+              <div class="sales-note">${escapeHtml(g.salesNote)}</div>
+            </td>
+            <td class="year-cell">${g.year}年</td>
+            <td>
+              <div class="price-cell">${escapeHtml(g.priceText)}</div>
+              <div class="price-note">${escapeHtml(g.priceNote)}</div>
+            </td>
+            <td>
+              <div class="platforms">
+                ${g.platforms.map(p => `<span class="plat-chip plat-${p.type}">${escapeHtml(p.label)}</span>`).join("")}
+              </div>
+            </td>
+            <td>
+              <div class="rating-wrap">
+                ${ratingHtml}
+                <div class="rating-note">${escapeHtml(g.ratingNote)}</div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      return `<div class="table-wrap"><table>${thead}<tbody>${tbody}</tbody></table></div>`;
+    }
+
+    function bindSortHeaders(root) {
+      root.querySelectorAll("th.sortable").forEach(th => {
+        th.addEventListener("click", () => {
+          const base = th.dataset.sortBase;
+          if (state.sort === base + "_desc") state.sort = base + "_asc";
+          else if (state.sort === base + "_asc") state.sort = base + "_desc";
+          else state.sort = (base === "price") ? base + "_asc" : base + "_desc";
+          document.getElementById("sortSelect").value = state.sort;
+          render();
+        });
+      });
+    }
+
+    function render() {
+      const filtered = getFilteredGames();
+      renderTabs();
+      renderHardwareTabs();
+      renderKPIs(filtered);
+      renderChart(filtered);
+
+      document.getElementById("viewGroupedBtn").classList.toggle("active", state.view === "grouped");
+      document.getElementById("viewFlatBtn").classList.toggle("active", state.view === "flat");
+
+      const content = document.getElementById("contentArea");
+      if (!filtered.length) {
+        content.innerHTML = `<div class="empty-state">条件に一致するタイトルが見つかりませんでした。検索ワードやカテゴリーを変更してください。</div>`;
+        return;
+      }
+
+      if (state.view === "flat" || state.activeCat !== "all") {
+        const sorted = filtered.slice().sort((a, b) => compareGames(a, b, state.sort));
+        const maxSales = Math.max(...sorted.map(g => g.sales), 1);
+        const catObj = state.activeCat === "all" ? null : CAT_MAP[state.activeCat];
+        content.innerHTML = `
+          <section class="category-section">
+            <div class="section-head">
+              <h2 class="section-title">
+                <span class="cat-pill" style="background:${catObj ? catObj.color : "var(--accent)"}"></span>
+                ${catObj ? escapeHtml(catObj.name) : "全カテゴリー横断比較一覧"}
+              </h2>
+              <span class="section-meta">${sorted.length}タイトル表示中</span>
+            </div>
+            ${renderTableHtml(sorted, state.activeCat === "all", maxSales)}
+          </section>
+        `;
+      } else {
+        content.innerHTML = CATEGORIES.map(cat => {
+          const items = filtered
+            .filter(g => g.category === cat.id)
+            .sort((a, b) => compareGames(a, b, state.sort));
+          if (!items.length) return "";
+          const maxSales = Math.max(...items.map(g => g.sales), 1);
+          const sum = items.reduce((a, b) => a + b.sales, 0);
+          return `
+            <section class="category-section">
+              <div class="section-head">
+                <h2 class="section-title">
+                  <span class="cat-pill" style="background:${cat.color}"></span>
+                  ${escapeHtml(cat.name)}
+                </h2>
+                <span class="section-meta">${items.length}タイトル ／ 合計 ${formatOku(sum)}</span>
+              </div>
+              ${renderTableHtml(items, false, maxSales)}
+            </section>
+          `;
+        }).join("");
+      }
+
+      bindSortHeaders(content);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      render();
+    });
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      state.sort = e.target.value;
+      render();
+    });
+    document.getElementById("viewGroupedBtn").addEventListener("click", () => {
+      state.view = "grouped";
+      render();
+    });
+    document.getElementById("viewFlatBtn").addEventListener("click", () => {
+      state.view = "flat";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
